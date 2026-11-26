@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LL.B Entrance Exam - Odd One Out Interactive MCQ Quiz (ගැටලු 50)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Sinhala"', '"Inter"', 'sans-serif'],
+                        inter: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f4ff',
+                            100: '#e0e7ff',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-navy-800 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
+                    <i class="fa-solid fa-scale-balanced text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold leading-tight tracking-tight">නීති ප්‍රවේශ විභාගය — LL.B Entrance</h1>
+                    <p class="text-xs text-slate-300 font-inter">Odd One Out (නොගැලපෙන පදය තේරීම) • 50 Interactive MCQs</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Live Timer Badge (Visible in Exam Mode) -->
+                <div id="timer-badge" class="hidden items-center gap-2 bg-rose-600/90 text-white px-3 py-1.5 rounded-lg text-sm font-semibold font-inter shadow-sm">
+                    <i class="fa-regular fa-clock animate-pulse"></i>
+                    <span id="timer-display">45:00</span>
+                </div>
+
+                <!-- Live Score Badge (Visible in Practice Mode) -->
+                <div id="live-score-badge" class="hidden sm:flex items-center gap-2 bg-white/10 border border-white/15 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
+                    <span class="text-emerald-400 font-bold"><i class="fa-solid fa-check mr-1"></i><span id="header-correct">0</span></span>
+                    <span class="text-slate-400">|</span>
+                    <span class="text-rose-400 font-bold"><i class="fa-solid fa-xmark mr-1"></i><span id="header-wrong">0</span></span>
+                </div>
+
+                <!-- Home / Settings Button -->
+                <button id="btn-home" onclick="confirmReturnHome()" class="hidden items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span class="hidden sm:inline">සැකසුම් / Setup</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== 1. START / CONFIGURATION SCREEN ==================== -->
+        <section id="screen-setup" class="fade-in max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- Banner -->
+                <div class="bg-gradient-to-r from-navy-800 to-navy-900 px-6 py-7 text-white">
+                    <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                        සාමාන්‍ය බුද්ධි පරීක්ෂණය • General Intelligence
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-2">නොගැලපෙන පදය තේරීම (Odd One Out)</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        ශ්‍රී ලංකා නීති විද්‍යාලය හා විශ්වවිද්‍යාල නීති ප්‍රවේශ විභාග (LL.B Entrance) ආකෘතියට අනුව සැකසූ සිංහල සහ ඉංග්‍රීසි පද යුගල 50ක අන්තර්ක්‍රියාකාරී ප්‍රශ්නාවලිය.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Instruction Preview -->
+                    <div class="bg-slate-50 border-l-4 border-navy-800 p-4 rounded-r-xl text-sm text-slate-700 leading-relaxed">
+                        <strong class="text-navy-900">උපදෙස් (Instructions):</strong> පහත දැක්වෙන එක් එක් ප්‍රශ්නයක <strong>(i) සිට (iv)</strong> තෙක් අංකනය කරන ලද පද හතරක් දී ඇත. ඒවායින් තුනක් අතර කිසියම් සම්බන්ධතාවක් දක්නට ලැබෙන අතර එකක් වෙනස්ය. <strong>එම වෙනස් පදය තෝරන්න.</strong>
+                    </div>
+
+                    <!-- Mode Selection -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-3">1. පුහුණු වන ආකාරය තෝරන්න (Select Quiz Mode):</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <button type="button" id="mode-practice" onclick="selectMode('practice')" class="mode-card text-left p-4 rounded-xl border-2 border-navy-700 bg-navy-50/60 transition cursor-pointer relative">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-bold text-navy-900 flex items-center gap-2">
+                                        <i class="fa-solid fa-lightbulb text-amber-500"></i> පුහුණු මාදිලිය (Practice Mode)
+                                    </span>
+                                    <i class="fa-solid fa-circle-check text-navy-700 check-icon"></i>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    පිළිතුරක් තේරූ සැණින් නිවැරදි/වැරදි බව සහ සිංහල/ඉංග්‍රීසි පැහැදිලි කිරීම පෙන්වයි. කාල සීමාවක් නොමැත.
+                                </p>
+                            </button>
+
+                            <button type="button" id="mode-exam" onclick="selectMode('exam')" class="mode-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition cursor-pointer relative">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="font-bold text-slate-800 flex items-center gap-2">
+                                        <i class="fa-solid fa-stopwatch text-rose-600"></i> විභාග මාදිලිය (Exam Mode)
+                                    </span>
+                                    <i class="fa-regular fa-circle text-slate-300 check-icon"></i>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    කාල සීමාවක් (මිනිත්තු 45) ඇත. සියලුම ප්‍රශ්නවලට පිළිතුරු සැපයූ පසු අවසානයේ ලකුණු සහ පැහැදිලි කිරීම් ලැබේ.
+                                </p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter & Shuffle -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div>
+                            <label for="category-select" class="block text-sm font-bold text-slate-800 mb-2">2. විෂය ක්ෂේත්‍රය (Category):</label>
+                            <select id="category-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy-700">
+                                <option value="ALL">සියලුම ගැටලු — All Categories (50 Questions)</option>
+                                <option value="General Knowledge">සාමාන්‍ය දැනුම — General Knowledge</option>
+                                <option value="Science">විද්‍යාව — Science</option>
+                                <option value="Geography">භූගෝල විද්‍යාව — Geography</option>
+                                <option value="Law & Constitution">නීතිය හා ආණ්ඩුක්‍රම ව්‍යවස්ථාව — Law &amp; Constitution</option>
+                                <option value="Literature">සාහිත්‍යය හා කලාව — Literature &amp; Arts</option>
+                                <option value="Logic">තර්ක ශාස්ත්‍රය හා ගණිතය — Logic &amp; Numbers</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-col justify-end">
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:bg-slate-100 transition">
+                                <input type="checkbox" id="shuffle-toggle" class="w-4 h-4 text-navy-700 rounded border-slate-300 focus:ring-navy-700">
+                                <div>
+                                    <span class="block text-sm font-bold text-slate-800">ප්‍රශ්න අහඹු ලෙස පෙළගස්වන්න</span>
+                                    <span class="block text-xs text-slate-500 font-inter">Shuffle Questions Order</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Start Button -->
+                    <div class="pt-3">
+                        <button type="button" onclick="startQuiz()" class="w-full bg-navy-800 hover:bg-navy-900 active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2.5 text-base cursor-pointer">
+                            <span>ප්‍රශ්නාවලිය ආරම්භ කරන්න (Start Quiz)</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+        <section id="screen-quiz" class="hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Left / Main Question Column (8 cols on desktop) -->
+                <div class="lg:col-span-8 space-y-5">
+                    <!-- Progress Header Card -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span id="q-counter" class="text-sm sm:text-base font-bold text-navy-900">ප්‍රශ්නය 1 / 50</span>
+                                <span id="q-category-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-navy-50 text-navy-700 border border-navy-100">
+                                    Geography
+                                </span>
+                            </div>
+                            <span id="q-progress-text" class="text-xs font-semibold text-slate-500 font-inter">0% Answered</span>
+                        </div>
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div id="progress-bar-fill" class="bg-navy-700 h-full rounded-full transition-all duration-300" style="width: 2%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200">
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium mb-4 pb-3 border-b border-slate-100 flex items-center gap-2">
+                            <i class="fa-solid fa-diamond text-navy-700 text-[10px]"></i>
+                            <span>පහත දැක්වෙන පද හතරෙන් අනෙක් තුනට නොගැලපෙන වෙනස් පදය තෝරන්න (Select the odd one out):</span>
+                        </p>
+
+                        <!-- Question Number + Options Grid -->
+                        <div class="mb-2">
+                            <h3 id="question-title" class="text-lg sm:text-xl font-bold text-slate-900 mb-5">
+                                1. නොගැලපෙන පදය කුමක්ද?
+                            </h3>
+
+                            <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <!-- Options injected dynamically via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Immediate Explanation Box (Shown in Practice Mode after answering, or in Review Mode) -->
+                        <div id="explanation-box" class="hidden mt-6 rounded-xl p-4 sm:p-5 border transition-all">
+                            <div class="flex items-start gap-3">
+                                <div id="explanation-icon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-white">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="space-y-1.5 flex-1">
+                                    <h4 id="explanation-heading" class="font-bold text-base">නිවැරදියි! (Correct!)</h4>
+                                    <p id="explanation-si" class="text-sm text-slate-800 leading-relaxed"></p>
+                                    <p id="explanation-en" class="text-xs sm:text-sm text-slate-600 font-inter leading-relaxed pt-1 border-t border-black/5"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Navigation Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                        <button type="button" id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-chevron-left"></i>
+                            <span>පෙර ප්‍රශ්නය (Prev)</span>
+                        </button>
+
+                        <!-- Mobile Navigator Toggle -->
+                        <button type="button" onclick="toggleMobileNav()" class="lg:hidden px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-grip"></i>
+                            <span>ප්‍රශ්න අංක</span>
+                        </button>
+
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition cursor-pointer">
+                                <span>ඊළඟ (Next)</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+
+                            <button type="button" id="btn-finish" onclick="confirmSubmitQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-sm transition cursor-pointer">
+                                <i class="fa-solid fa-flag-checkered"></i>
+                                <span>අවසන් කරන්න (Finish)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Question Jump Grid (4 cols on desktop) -->
+                <aside id="nav-sidebar" class="hidden lg:block lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 sticky top-20">
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                        <h4 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-table-cells text-navy-700"></i>
+                            <span>ප්‍රශ්න සංචාලනය (Jump to Question)</span>
+                        </h4>
+                        <span id="nav-answered-count" class="text-xs font-semibold text-slate-500 font-inter">0/50</span>
+                    </div>
+
+                    <!-- Legend -->
+                    <div id="nav-legend" class="flex flex-wrap gap-3 text-[11px] text-slate-600 mb-3.5">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-navy-700 inline-block"></span> Current</span>
+                        <span class="flex items-center gap-1 practice-legend"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Correct</span>
+                        <span class="flex items-center gap-1 practice-legend"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Wrong</span>
+                        <span class="flex items-center gap-1 exam-legend hidden"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Answered</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300 inline-block"></span> Unanswered</span>
+                    </div>
+
+                    <!-- Number Grid -->
+                    <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[360px] overflow-y-auto pr-1">
+                        <!-- Buttons 1..50 generated by JS -->
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <button type="button" onclick="confirmSubmitQuiz()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>ප්‍රතිඵල බලන්න (Submit &amp; View Results)</span>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== 3. FINAL SCOREBOARD & REVIEW SCREEN ==================== -->
+        <section id="screen-results" class="hidden fade-in space-y-6">
+            <!-- Score Summary Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-navy-800 to-navy-900 px-6 py-7 text-white text-center">
+                    <div id="result-trophy" class="w-16 h-16 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-400 flex items-center justify-center mx-auto mb-3 text-3xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-1">ප්‍රශ්නාවලිය අවසන්! (Quiz Completed)</h2>
+                    <p id="result-grade-msg" class="text-slate-300 text-sm sm:text-base">ඔබේ සාමාන්‍ය බුද්ධි පරීක්ෂණ ප්‍රතිඵල සාරාංශය පහත දැක්වේ.</p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- 4 Stat Boxes -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
+                        <div class="bg-navy-50/70 border border-navy-100 rounded-2xl p-4 text-center">
+                            <span class="block text-xs font-semibold text-navy-700 uppercase tracking-wider mb-1">මුළු ලකුණු (Score)</span>
+                            <span id="stat-score" class="text-2xl sm:text-3xl font-extrabold text-navy-900 font-inter">0 / 50</span>
+                        </div>
+                        <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 text-center">
+                            <span class="block text-xs font-semibold text-indigo-700 uppercase tracking-wider mb-1">ප්‍රතිශතය (%)</span>
+                            <span id="stat-percent" class="text-2xl sm:text-3xl font-extrabold text-indigo-900 font-inter">0%</span>
+                        </div>
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 text-center">
+                            <span class="block text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-1">නිවැරදි (Correct)</span>
+                            <span id="stat-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 font-inter">0</span>
+                        </div>
+                        <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 text-center">
+                            <span class="block text-xs font-semibold text-rose-700 uppercase tracking-wider mb-1">වැරදි / අතහැරි (Wrong)</span>
+                            <span id="stat-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-700 font-inter">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Category-wise Performance Breakdown -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-navy-700"></i>
+                            <span>විෂය ක්ෂේත්‍ර අනුව ප්‍රගතිය (Category Breakdown)</span>
+                        </h3>
+                        <div id="category-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-slate-100">
+                        <button type="button" onclick="filterReview('all')" id="rev-btn-all" class="px-4 py-2.5 rounded-xl bg-navy-800 text-white font-semibold text-sm transition cursor-pointer">
+                            සියලුම පිළිතුරු බලන්න (All)
+                        </button>
+                        <button type="button" onclick="filterReview('wrong')" id="rev-btn-wrong" class="px-4 py-2.5 rounded-xl bg-rose-100 text-rose-800 hover:bg-rose-200 font-semibold text-sm transition cursor-pointer">
+                            <i class="fa-solid fa-circle-xmark mr-1"></i> වැරදුණු ප්‍රශ්න පමණක් (Wrong Only)
+                        </button>
+                        <button type="button" onclick="restartSameQuiz()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition cursor-pointer">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> නැවත උත්සාහ කරන්න (Restart)
+                        </button>
+                        <button type="button" onclick="returnHome()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                            <i class="fa-solid fa-sliders mr-1"></i> මුල් පිටුවට (Setup)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Answer Review List -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 id="review-section-title" class="text-lg font-bold text-slate-900">සවිස්තරාත්මක පිළිතුරු විවරණය (Detailed Answer Review)</h3>
+                    <span id="review-count-label" class="text-xs font-semibold text-slate-500"></span>
+                </div>
+                <div id="review-list" class="space-y-4">
+                    <!-- Review cards injected via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal Dialog (Replaces alert() and confirm()) -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="modal-icon-box" class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h3 id="modal-title" class="text-lg font-bold text-slate-900">තහවුරු කරන්න (Confirm)</h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button type="button" id="modal-cancel-btn" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm cursor-pointer">
+                    අවලංගු කරන්න (Cancel)
+                </button>
+                <button type="button" id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold text-sm cursor-pointer">
+                    තහවුරු කරන්න (Confirm)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-12 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-4">
+            නීති ප්‍රවේශ විභාග සාමාන්‍ය බුද්ධි පරීක්ෂණ පුහුණුව • LL.B Entrance Aptitude Practice Portal
+        </div>
+    </footer>
+
+    <!-- Application Logic & 50 Complete Bilingual Questions -->
+    <script>
+        /**
+         * Complete Bank of 50 Bilingual (Sinhala + English) Odd One Out Questions
+         * Curated specifically for Sri Lankan LL.B Entrance Examinations
+         */
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                category: "Geography",
+                options: [
+                    { si: "කොළඹ", en: "Colombo" },
+                    { si: "මහනුවර", en: "Kandy" },
+                    { si: "ගාල්ල", en: "Galle" },
+                    { si: "යාපනය", en: "Jaffna" }
+                ],
+                answer: 1,
+                expSi: "මහනුවර (Kandy) රට අභ්‍යන්තරයේ පිහිටි නගරයකි. අනෙක් නගර තුනම (කොළඹ, ගාල්ල, යාපනය) වෙරළබඩ නගර වේ.",
+                expEn: "Kandy is an inland city located in the central hills, whereas Colombo, Galle, and Jaffna are all coastal cities."
+            },
+            {
+                id: 2,
+                category: "Science",
+                options: [
+                    { si: "තඹ", en: "Copper" },
+                    { si: "පිත්තල", en: "Brass" },
+                    { si: "ඇලුමිනියම්", en: "Aluminium" },
+                    { si: "සින්ක්", en: "Zinc" }
+                ],
+                answer: 1,
+                expSi: "පිත්තල (Brass) යනු තඹ සහ සින්ක් මිශ්‍ර කර සාදන මිශ්‍ර ලෝහයකි (Alloy). අනෙක් තුන මූලද්‍රව්‍ය ලෝහ වේ.",
+                expEn: "Brass is an alloy (of copper and zinc), whereas Copper, Aluminium, and Zinc are pure chemical elements."
+            },
+            {
+                id: 3,
+                category: "Science",
+                options: [
+                    { si: "තල්මසා", en: "Whale" },
+                    { si: "මෝරා", en: "Shark" },
+                    { si: "ඩොල්ෆින්", en: "Dolphin" },
+                    { si: "වවුලා", en: "Bat" }
+                ],
+                answer: 1,
+                expSi: "මෝරා (Shark) මත්ස්‍යයෙකි. තල්මසා, ඩොල්ෆින් සහ වවුලා යන තිදෙනාම ක්ෂීරපායී සතුන් (Mammals) වේ.",
+                expEn: "Shark is a fish (cartilaginous fish), whereas Whale, Dolphin, and Bat are all mammals."
+            },
+            {
+                id: 4,
+                category: "Logic",
+                options: [
+                    { si: "චතුරස්‍රය", en: "Square" },
+                    { si: "ත්‍රිකෝණය", en: "Triangle" },
+                    { si: "ඝනකය", en: "Cube" },
+                    { si: "වෘත්තය", en: "Circle" }
+                ],
+                answer: 2,
+                expSi: "ඝනකය (Cube) ත්‍රිමාණ (3D) ඝන වස්තුවකි. අනෙක් තුන ද්විමාණ (2D) තල රූප වේ.",
+                expEn: "A Cube is a three-dimensional (3D) solid object, while Square, Triangle, and Circle are two-dimensional (2D) plane figures."
+            },
+            {
+                id: 5,
+                category: "General Knowledge",
+                options: [
+                    { si: "ජනවාරි", en: "January" },
+                    { si: "මාර්තු", en: "March" },
+                    { si: "මැයි", en: "May" },
+                    { si: "නොවැම්බර්", en: "November" }
+                ],
+                answer: 3,
+                expSi: "නොවැම්බර් (November) මාසයට දින 30ක් පමණක් ඇති අතර ජනවාරි, මාර්තු සහ මැයි යන මාස තුනටම දින 31 බැගින් ඇත.",
+                expEn: "November has 30 days, whereas January, March, and May each have 31 days."
+            },
+            {
+                id: 6,
+                category: "Literature",
+                options: [
+                    { si: "වයලීනය", en: "Violin" },
+                    { si: "ගිටාරය", en: "Guitar" },
+                    { si: "නළාව", en: "Flute" },
+                    { si: "සිතාරය", en: "Sitar" }
+                ],
+                answer: 2,
+                expSi: "නළාව (Flute) සුෂිර හෙවත් පිඹින සංගීත භාණ්ඩයකි. අනෙක් තුන තත් භාණ්ඩ (String instruments) වේ.",
+                expEn: "Flute is a wind instrument, whereas Violin, Guitar, and Sitar are string instruments."
+            },
+            {
+                id: 7,
+                category: "Geography",
+                options: [
+                    { si: "නයිල්", en: "Nile" },
+                    { si: "ඇමසන්", en: "Amazon" },
+                    { si: "ගංගා", en: "Ganges" },
+                    { si: "සහරා", en: "Sahara" }
+                ],
+                answer: 3,
+                expSi: "සහරා (Sahara) යනු ලෝකයේ විශාලතම උණුසුම් කාන්තාරයයි. නයිල්, ඇමසන් සහ ගංගා යනු ප්‍රධාන ගංගා වේ.",
+                expEn: "Sahara is a desert, whereas Nile, Amazon, and Ganges are major rivers."
+            },
+            {
+                id: 8,
+                category: "Science",
+                options: [
+                    { si: "ඇස", en: "Eye" },
+                    { si: "කන", en: "Ear" },
+                    { si: "හදවත", en: "Heart" },
+                    { si: "නාසය", en: "Nose" }
+                ],
+                answer: 2,
+                expSi: "හදවත (Heart) ශරීර අභ්‍යන්තර ඉන්ද්‍රියකි. ඇස, කන සහ නාසය බාහිර පංචේන්ද්‍රියන්ට අයත් වේ.",
+                expEn: "Heart is an internal organ, whereas Eye, Ear, and Nose are external sense organs."
+            },
+            {
+                id: 9,
+                category: "Science",
+                options: [
+                    { si: "කැරට්", en: "Carrot" },
+                    { si: "අර්තාපල්", en: "Potato" },
+                    { si: "රාබු", en: "Radish" },
+                    { si: "ගෝවා", en: "Cabbage" }
+                ],
+                answer: 3,
+                expSi: "ගෝවා (Cabbage) පොළොවෙන් ඉහළ වැඩෙන ශාක කොටසකි. කැරට්, අර්තාපල් සහ රාබු පොළොව යට වැඩෙන අල/මුල් වර්ග වේ.",
+                expEn: "Cabbage grows above the ground, whereas Carrot, Potato, and Radish grow underground."
+            },
+            {
+                id: 10,
+                category: "Science",
+                options: [
+                    { si: "උෂ්ණත්වමානය", en: "Thermometer" },
+                    { si: "වායුපීඩනමානය", en: "Barometer" },
+                    { si: "විෂ්කම්භය", en: "Diameter" },
+                    { si: "ආර්ද්‍රතාමානය", en: "Hygrometer" }
+                ],
+                answer: 2,
+                expSi: "විෂ්කම්භය (Diameter) යනු ජ්‍යාමිතික මිනුමකි. අනෙක් තුන විද්‍යාත්මක මිනුම් උපකරණ (Measuring instruments) වේ.",
+                expEn: "Diameter is a geometric measurement, whereas Thermometer, Barometer, and Hygrometer are measuring instruments."
+            },
+            {
+                id: 11,
+                category: "Science",
+                options: [
+                    { si: "මීටරය", en: "Meter" },
+                    { si: "අඟල", en: "Inch" },
+                    { si: "ලීටරය", en: "Liter" },
+                    { si: "සැතපුම", en: "Mile" }
+                ],
+                answer: 2,
+                expSi: "ලීටරය (Liter) පරිමාව මනින ඒකකයකි. මීටරය, අඟල සහ සැතපුම දිග හෝ දුර මනින ඒකක වේ.",
+                expEn: "Liter is a unit of volume/capacity, whereas Meter, Inch, and Mile are units of length/distance."
+            },
+            {
+                id: 12,
+                category: "Science",
+                options: [
+                    { si: "ඔක්සිජන්", en: "Oxygen" },
+                    { si: "නයිට්‍රජන්", en: "Nitrogen" },
+                    { si: "හයිඩ්‍රජන්", en: "Hydrogen" },
+                    { si: "කාබන් ඩයොක්සයිඩ්", en: "Carbon dioxide" }
+                ],
+                answer: 3,
+                expSi: "කාබන් ඩයොක්සයිඩ් (CO₂) යනු සංයෝගයකි (Compound). අනෙක් තුන මූලද්‍රව්‍ය වායු (Elemental gases) වේ.",
+                expEn: "Carbon dioxide is a chemical compound (CO₂), whereas Oxygen, Nitrogen, and Hydrogen are pure elements."
+            },
+            {
+                id: 13,
+                category: "General Knowledge",
+                options: [
+                    { si: "ක්‍රිකට්", en: "Cricket" },
+                    { si: "පාපන්දු", en: "Football" },
+                    { si: "හොකී", en: "Hockey" },
+                    { si: "චෙස්", en: "Chess" }
+                ],
+                answer: 3,
+                expSi: "චෙස් (Chess) ගෘහස්ථ ක්‍රීඩාවකි (Indoor board game). ක්‍රිකට්, පාපන්දු සහ හොකී එළිමහන් කණ්ඩායම් ක්‍රීඩා වේ.",
+                expEn: "Chess is an indoor board game, whereas Cricket, Football, and Hockey are outdoor team sports."
+            },
+            {
+                id: 14,
+                category: "General Knowledge",
+                options: [
+                    { si: "රුපියල", en: "Rupee" },
+                    { si: "ඩොලරය", en: "Dollar" },
+                    { si: "යෙන්", en: "Yen" },
+                    { si: "ග්‍රෑම්", en: "Gram" }
+                ],
+                answer: 3,
+                expSi: "ග්‍රෑම් (Gram) යනු බර මනින ඒකකයකි. රුපියල, ඩොලරය සහ යෙන් විවිධ රටවල මුදල් ඒකක (Currencies) වේ.",
+                expEn: "Gram is a unit of mass/weight, whereas Rupee, Dollar, and Yen are currencies."
+            },
+            {
+                id: 15,
+                category: "Geography",
+                options: [
+                    { si: "ටෝකියෝ", en: "Tokyo" },
+                    { si: "බීජිං", en: "Beijing" },
+                    { si: "නවදිල්ලිය", en: "New Delhi" },
+                    { si: "නිව්යෝර්ක්", en: "New York" }
+                ],
+                answer: 3,
+                expSi: "නිව්යෝර්ක් (New York) ඇමරිකා එක්සත් ජනපදයේ අගනුවර නොවේ (අගනුවර වොෂින්ටන් ඩී.සී. වේ). අනෙක් තුන ජපානය, චීනය සහ ඉන්දියාවේ අගනුවරවල් වේ.",
+                expEn: "New York is not a national capital city (Washington, D.C. is the capital of the USA), whereas Tokyo, Beijing, and New Delhi are capital cities."
+            },
+            {
+                id: 16,
+                category: "Science",
+                options: [
+                    { si: "සිංහයා", en: "Lion" },
+                    { si: "කොටියා", en: "Leopard" },
+                    { si: "ව්‍යාඝ්‍රයා", en: "Tiger" },
+                    { si: "වෘකයා", en: "Wolf" }
+                ],
+                answer: 3,
+                expSi: "වෘකයා (Wolf) සුනඛ පවුලට (Canidae) අයත් වේ. සිංහයා, කොටියා සහ ව්‍යාඝ්‍රයා බළල් පවුලට (Felidae) අයත් සතුන් වේ.",
+                expEn: "Wolf belongs to the dog family (Canidae), whereas Lion, Leopard, and Tiger belong to the cat family (Felidae)."
+            },
+            {
+                id: 17,
+                category: "Science",
+                options: [
+                    { si: "රත්රන්", en: "Gold" },
+                    { si: "දියමන්ති", en: "Diamond" },
+                    { si: "ප්ලැටිනම්", en: "Platinum" },
+                    { si: "රිදී", en: "Silver" }
+                ],
+                answer: 1,
+                expSi: "දියමන්ති (Diamond) යනු කාබන් වලින් සෑදුණු අලෝහමය ඛනිජයකි (Non-metal). රත්රන්, ප්ලැටිනම් සහ රිදී වටිනා ලෝහ (Precious metals) වේ.",
+                expEn: "Diamond is a non-metallic mineral (an allotrope of carbon), whereas Gold, Platinum, and Silver are precious metals."
+            },
+            {
+                id: 18,
+                category: "Geography",
+                options: [
+                    { si: "වසන්තය", en: "Spring" },
+                    { si: "ග්‍රීෂ්මය", en: "Summer" },
+                    { si: "ශීත ඍතුව", en: "Winter" },
+                    { si: "මෝසම්", en: "Monsoon" }
+                ],
+                answer: 3,
+                expSi: "මෝසම් (Monsoon) යනු සුළං හා වර්ෂාපතන රටාවකි. වසන්තය, ග්‍රීෂ්මය සහ ශීත ඍතුව ප්‍රධාන ඍතු (Seasons) වේ.",
+                expEn: "Monsoon is a seasonal prevailing wind/rain pattern, whereas Spring, Summer, and Winter are primary astronomical seasons."
+            },
+            {
+                id: 19,
+                category: "Logic",
+                options: [
+                    { si: "පෑන", en: "Pen" },
+                    { si: "පැන්සල", en: "Pencil" },
+                    { si: "කඩදාසි", en: "Paper" },
+                    { si: "හුණු කූර", en: "Chalk" }
+                ],
+                answer: 2,
+                expSi: "කඩදාසි (Paper) යනු ලියන මතුපිටයි. පෑන, පැන්සල සහ හුණු කූර යනු ලිවීමට භාවිතා කරන උපකරණ වේ.",
+                expEn: "Paper is the surface written upon, whereas Pen, Pencil, and Chalk are writing instruments."
+            },
+            {
+                id: 20,
+                category: "Geography",
+                options: [
+                    { si: "මහවැලි", en: "Mahaweli" },
+                    { si: "කැලණි", en: "Kelani" },
+                    { si: "වලවේ", en: "Walawe" },
+                    { si: "පරාක්‍රම සමුද්‍රය", en: "Parakrama Samudra" }
+                ],
+                answer: 3,
+                expSi: "පරාක්‍රම සමුද්‍රය (Parakrama Samudra) මිනිසා විසින් ඉදිකළ වැවකි (Reservoir). මහවැලි, කැලණි සහ වලවේ යනු ශ්‍රී ලංකාවේ ප්‍රධාන ගංගා වේ.",
+                expEn: "Parakrama Samudra is a man-made reservoir (tank), whereas Mahaweli, Kelani, and Walawe are major natural rivers in Sri Lanka."
+            },
+            {
+                id: 21,
+                category: "Science",
+                options: [
+                    { si: "පැස්බරා", en: "Ostrich" },
+                    { si: "පෙන්ගුයින්", en: "Penguin" },
+                    { si: "කිවි", en: "Kiwi" },
+                    { si: "රාජාලියා", en: "Eagle" }
+                ],
+                answer: 3,
+                expSi: "රාජාලියාට (Eagle) ඉහළ අහසේ පියෑඹිය හැකිය. පැස්බරා, පෙන්ගුයින් සහ කිවි යනු පියෑඹිය නොහැකි (Flightless) පක්ෂීන් වේ.",
+                expEn: "Eagle is a flying bird of prey, whereas Ostrich, Penguin, and Kiwi are flightless birds."
+            },
+            {
+                id: 22,
+                category: "Science",
+                options: [
+                    { si: "මලේරියාව", en: "Malaria" },
+                    { si: "ඩෙංගු", en: "Dengue" },
+                    { si: "දියවැඩියාව", en: "Diabetes" },
+                    { si: "බරවා", en: "Filariasis" }
+                ],
+                answer: 2,
+                expSi: "දියවැඩියාව (Diabetes) බෝ නොවන පරිවෘත්තීය රෝගයකි. මලේරියාව, ඩෙංගු සහ බරවා මදුරුවන් මගින් බෝවන රෝග වේ.",
+                expEn: "Diabetes is a non-communicable metabolic disease, whereas Malaria, Dengue, and Filariasis are mosquito-borne diseases."
+            },
+            {
+                id: 23,
+                category: "Geography",
+                options: [
+                    { si: "ආසියාව", en: "Asia" },
+                    { si: "යුරෝපය", en: "Europe" },
+                    { si: "අප්‍රිකාව", en: "Africa" },
+                    { si: "ග්‍රීන්ලන්තය", en: "Greenland" }
+                ],
+                answer: 3,
+                expSi: "ග්‍රීන්ලන්තය (Greenland) යනු ලෝකයේ විශාලතම දූපතයි (Island). ආසියාව, යුරෝපය සහ අප්‍රිකාව මහාද්වීප (Continents) වේ.",
+                expEn: "Greenland is an island (the world's largest), whereas Asia, Europe, and Africa are continents."
+            },
+            {
+                id: 24,
+                category: "General Knowledge",
+                options: [
+                    { si: "පුටුව", en: "Chair" },
+                    { si: "මේසය", en: "Table" },
+                    { si: "අල්මාරිය", en: "Cupboard" },
+                    { si: "තිරරෙද්ද", en: "Curtain" }
+                ],
+                answer: 3,
+                expSi: "තිරරෙද්ද (Curtain) රෙදිපිළි නිෂ්පාදනයකි. පුටුව, මේසය සහ අල්මාරිය ගෘහ භාණ්ඩ (Furniture) වේ.",
+                expEn: "Curtain is a textile/drapery item, whereas Chair, Table, and Cupboard are pieces of furniture."
+            },
+            {
+                id: 25,
+                category: "Law & Constitution",
+                options: [
+                    { si: "නීතිඥයා", en: "Lawyer" },
+                    { si: "විනිසුරු", en: "Judge" },
+                    { si: "චූදිතයා", en: "Accused" },
+                    { si: "වෛද්‍යවරයා", en: "Doctor" }
+                ],
+                answer: 3,
+                expSi: "වෛද්‍යවරයා (Doctor) රෝහලකට සම්බන්ධ වෘත්තිකයෙකි. නීතිඥයා, විනිසුරු සහ චූදිතයා අධිකරණ ක්‍රියාවලියට සෘජුවම සම්බන්ධ වේ.",
+                expEn: "Doctor is a medical professional, whereas Lawyer, Judge, and Accused are directly involved in courtroom proceedings."
+            },
+            {
+                id: 26,
+                category: "Science",
+                options: [
+                    { si: "අඟහරු", en: "Mars" },
+                    { si: "බ්‍රහස්පති", en: "Jupiter" },
+                    { si: "ප්ලූටෝ", en: "Pluto" },
+                    { si: "නෙප්චූන්", en: "Neptune" }
+                ],
+                answer: 2,
+                expSi: "ප්ලූටෝ (Pluto) වාමන ග්‍රහයෙකි (Dwarf planet). අඟහරු, බ්‍රහස්පති සහ නෙප්චූන් සෞරග්‍රහ මණ්ඩලයේ ප්‍රධාන ග්‍රහලෝක වේ.",
+                expEn: "Pluto is classified as a dwarf planet, whereas Mars, Jupiter, and Neptune are major planets of the Solar System."
+            },
+            {
+                id: 27,
+                category: "Science",
+                options: [
+                    { si: "වී", en: "Paddy" },
+                    { si: "තිරිඟු", en: "Wheat" },
+                    { si: "බඩඉරිඟු", en: "Maize" },
+                    { si: "සෝයා බෝංචි", en: "Soybean" }
+                ],
+                answer: 3,
+                expSi: "සෝයා බෝංචි (Soybean) රනිල භෝගයකි (Legume). වී, තිරිඟු සහ බඩඉරිඟු ධාන්‍ය වර්ග (Cereals) වේ.",
+                expEn: "Soybean is a legume (pulse), whereas Paddy, Wheat, and Maize are cereal grains."
+            },
+            {
+                id: 28,
+                category: "Science",
+                options: [
+                    { si: "අක්මාව", en: "Liver" },
+                    { si: "වකුගඩුව", en: "Kidney" },
+                    { si: "පෙනහැල්ල", en: "Lung" },
+                    { si: "හිස්කබල", en: "Skull" }
+                ],
+                answer: 3,
+                expSi: "හිස්කබල (Skull) අස්ථි පද්ධතියට අයත් කොටසකි. අක්මාව, වකුගඩුව සහ පෙනහැල්ල මෘදු අභ්‍යන්තර ඉන්ද්‍රියන් (Soft visceral organs) වේ.",
+                expEn: "Skull is part of the skeletal system (bone), whereas Liver, Kidney, and Lung are soft internal organs."
+            },
+            {
+                id: 29,
+                category: "General Knowledge",
+                options: [
+                    { si: "බයිසිකලය", en: "Bicycle" },
+                    { si: "මෝටර් රථය", en: "Car" },
+                    { si: "බස් රථය", en: "Bus" },
+                    { si: "ලොරිය", en: "Lorry" }
+                ],
+                answer: 0,
+                expSi: "බයිසිකලය (Bicycle) මිනිස් ශ්‍රමයෙන් ක්‍රියාත්මක වන රෝද දෙකේ වාහනයකි. අනෙක් තුන එන්ජිමකින් ක්‍රියාත්මක වන මෝටර් වාහන වේ.",
+                expEn: "Bicycle is a human-powered two-wheeler, whereas Car, Bus, and Lorry are motorized vehicles."
+            },
+            {
+                id: 30,
+                category: "Literature",
+                options: [
+                    { si: "සුදු", en: "White" },
+                    { si: "කළු", en: "Black" },
+                    { si: "රතු", en: "Red" },
+                    { si: "චිත්‍රය", en: "Painting" }
+                ],
+                answer: 3,
+                expSi: "චිත්‍රය (Painting) යනු කලා නිර්මාණයකි. සුදු, කළු සහ රතු යනු වර්ණ (Colors) වේ.",
+                expEn: "Painting is an artwork, whereas White, Black, and Red are colors."
+            },
+            {
+                id: 31,
+                category: "Science",
+                options: [
+                    { si: "කිඹුලා", en: "Crocodile" },
+                    { si: "ඉබ්බා", en: "Tortoise" },
+                    { si: "ගෙම්බා", en: "Frog" },
+                    { si: "සර්පයා", en: "Snake" }
+                ],
+                answer: 2,
+                expSi: "ගෙම්බා (Frog) උභයජීවියෙකි (Amphibian). කිඹුලා, ඉබ්බා සහ සර්පයා උරගයින් (Reptiles) වේ.",
+                expEn: "Frog is an amphibian, whereas Crocodile, Tortoise, and Snake are reptiles."
+            },
+            {
+                id: 32,
+                category: "Geography",
+                options: [
+                    { si: "කන්ද", en: "Mountain" },
+                    { si: "නිම්නය", en: "Valley" },
+                    { si: "සානුව", en: "Plateau" },
+                    { si: "සාගරය", en: "Ocean" }
+                ],
+                answer: 3,
+                expSi: "සාගරය (Ocean) ජල ස්කන්ධයකි. කන්ද, නිම්නය සහ සානුව ගොඩබිම් භූ විෂමතා ලක්ෂණ (Landforms) වේ.",
+                expEn: "Ocean is a body of water, whereas Mountain, Valley, and Plateau are terrestrial landforms."
+            },
+            {
+                id: 33,
+                category: "Literature",
+                options: [
+                    { si: "නවකතාව", en: "Novel" },
+                    { si: "කෙටිකතාව", en: "Short story" },
+                    { si: "කවිය", en: "Poem" },
+                    { si: "පුවත්පත", en: "Newspaper" }
+                ],
+                answer: 3,
+                expSi: "පුවත්පත (Newspaper) ජනමාධ්‍ය ප්‍රකාශනයකි. නවකතාව, කෙටිකතාව සහ කවිය නිර්මාණාත්මක සාහිත්‍ය ප්‍රභේද වේ.",
+                expEn: "Newspaper is a journalistic publication, whereas Novel, Short story, and Poem are literary genres."
+            },
+            {
+                id: 34,
+                category: "General Knowledge",
+                options: [
+                    { si: "කිරි", en: "Milk" },
+                    { si: "මුදවපු කිරි", en: "Curd" },
+                    { si: "බටර්", en: "Butter" },
+                    { si: "චීස්", en: "Cheese" }
+                ],
+                answer: 0,
+                expSi: "කිරි (Milk) මූලික අමුද්‍රව්‍යයකි. මුදවපු කිරි, බටර් සහ චීස් යනු කිරි ආශ්‍රිතව සකසන අතුරු නිෂ්පාදන (Dairy products) වේ.",
+                expEn: "Milk is the raw base liquid, whereas Curd, Butter, and Cheese are processed dairy products made from milk."
+            },
+            {
+                id: 35,
+                category: "Science",
+                options: [
+                    { si: "හිරු", en: "Sun" },
+                    { si: "තරු", en: "Stars" },
+                    { si: "සඳ", en: "Moon" },
+                    { si: "ගිනිමැලය", en: "Campfire" }
+                ],
+                answer: 2,
+                expSi: "සඳ (Moon) ස්වයං-දීප්ත නොවන වස්තුවකි (එය සූර්යාලෝකය පරාවර්තනය කරයි). හිරු, තරු සහ ගිනිමැලය තමන්ගේම ආලෝකය නිපදවයි.",
+                expEn: "Moon is a non-luminous body (it only reflects sunlight), whereas Sun, Stars, and Campfire emit their own light."
+            },
+            {
+                id: 36,
+                category: "Literature",
+                options: [
+                    { si: "ලේඛකයා", en: "Author" },
+                    { si: "ප්‍රකාශකයා", en: "Publisher" },
+                    { si: "මුද්‍රණකරු", en: "Printer" },
+                    { si: "පාඨකයා", en: "Reader" }
+                ],
+                answer: 3,
+                expSi: "පාඨකයා (Reader) පොත කියවන පාරිභෝගිකයාය. ලේඛකයා, ප්‍රකාශකයා සහ මුද්‍රණකරු පොතක් නිෂ්පාදනය කිරීමේ ක්‍රියාවලියට දායක වන්නන්ය.",
+                expEn: "Reader is the consumer of a book, whereas Author, Publisher, and Printer are involved in producing a book."
+            },
+            {
+                id: 37,
+                category: "Science",
+                options: [
+                    { si: "යතුරුපුවරුව", en: "Keyboard" },
+                    { si: "මූසිකය", en: "Mouse" },
+                    { si: "ස්කෑනරය", en: "Scanner" },
+                    { si: "මොනිටරය", en: "Monitor" }
+                ],
+                answer: 3,
+                expSi: "මොනිටරය (Monitor) පරිගණකයේ ප්‍රතිදාන උපාංගයකි (Output device). යතුරුපුවරුව, මූසිකය සහ ස්කෑනරය ආදාන උපාංග (Input devices) වේ.",
+                expEn: "Monitor is a computer output device, whereas Keyboard, Mouse, and Scanner are input devices."
+            },
+            {
+                id: 38,
+                category: "Science",
+                options: [
+                    { si: "වසූරිය", en: "Smallpox" },
+                    { si: "සරම්ප", en: "Measles" },
+                    { si: "පැපොල", en: "Chickenpox" },
+                    { si: "ක්ෂය රෝගය", en: "Tuberculosis" }
+                ],
+                answer: 3,
+                expSi: "ක්ෂය රෝගය (Tuberculosis) බැක්ටීරියාවක් මගින් වැළඳෙන රෝගයකි. වසූරිය, සරම්ප සහ පැපොල වෛරස් මගින් වැළඳෙන රෝග වේ.",
+                expEn: "Tuberculosis is caused by bacteria, whereas Smallpox, Measles, and Chickenpox are viral diseases."
+            },
+            {
+                id: 39,
+                category: "General Knowledge",
+                options: [
+                    { si: "විදුලි බුබුල", en: "Light bulb" },
+                    { si: "රූපවාහිනිය", en: "Television" },
+                    { si: "ගුවන්විදුලිය", en: "Radio" },
+                    { si: "දුරකථනය", en: "Telephone" }
+                ],
+                answer: 0,
+                expSi: "විදුලි බුබුල (Light bulb) ආලෝකය ලබා දෙන උපකරණයකි. රූපවාහිනිය, ගුවන්විදුලිය සහ දුරකථනය සන්නිවේදන උපකරණ වේ.",
+                expEn: "Light bulb is a lighting device, whereas Television, Radio, and Telephone are communication devices."
+            },
+            {
+                id: 40,
+                category: "Law & Constitution",
+                options: [
+                    { si: "පළාත් සභාව", en: "Provincial Council" },
+                    { si: "මහ නගර සභාව", en: "Municipal Council" },
+                    { si: "නගර සභාව", en: "Urban Council" },
+                    { si: "ප්‍රාදේශීය සභාව", en: "Pradeshiya Sabha" }
+                ],
+                answer: 0,
+                expSi: "පළාත් සභාව (Provincial Council) 13 වන ආණ්ඩුක්‍රම ව්‍යවස්ථා සංශෝධනය යටතේ පිහිටුවූ පළාත් මට්ටමේ ව්‍යවස්ථාදායක ආයතනයකි. අනෙක් තුන පළාත් පාලන ආයතන (Local Authorities) වේ.",
+                expEn: "Provincial Council is a regional legislative body, whereas Municipal Council, Urban Council, and Pradeshiya Sabha are Local Government Authorities."
+            },
+            {
+                id: 41,
+                category: "Law & Constitution",
+                options: [
+                    { si: "ව්‍යවස්ථාදායකය", en: "Legislature" },
+                    { si: "විධායකය", en: "Executive" },
+                    { si: "අධිකරණය", en: "Judiciary" },
+                    { si: "මැතිවරණ කොමිසම", en: "Election Commission" }
+                ],
+                answer: 3,
+                expSi: "මැතිවරණ කොමිසම (Election Commission) ස්වාධීන කොමිෂන් සභාවකි. ව්‍යවස්ථාදායකය, විධායකය සහ අධිකරණය යනු රාජ්‍ය බලය බෙදී යන ප්‍රධාන අංශ තුනයි.",
+                expEn: "Election Commission is an independent commission, whereas Legislature, Executive, and Judiciary are the three main branches of government."
+            },
+            {
+                id: 42,
+                category: "Science",
+                options: [
+                    { si: "කපු", en: "Cotton" },
+                    { si: "සේද", en: "Silk" },
+                    { si: "ලොම්", en: "Wool" },
+                    { si: "නයිලෝන්", en: "Nylon" }
+                ],
+                answer: 3,
+                expSi: "නයිලෝන් (Nylon) කෘත්‍රිම තන්තුවකි (Synthetic fiber). කපු, සේද සහ ලොම් ස්වාභාවික තන්තු (Natural fibers) වේ.",
+                expEn: "Nylon is a synthetic (man-made) fiber, whereas Cotton, Silk, and Wool are natural fibers."
+            },
+            {
+                id: 43,
+                category: "Geography",
+                options: [
+                    { si: "ඉන්දියන්", en: "Indian" },
+                    { si: "පැසිෆික්", en: "Pacific" },
+                    { si: "අත්ලාන්තික්", en: "Atlantic" },
+                    { si: "මධ්‍යධරණී", en: "Mediterranean" }
+                ],
+                answer: 3,
+                expSi: "මධ්‍යධරණී (Mediterranean) යනු මුහුදකි (Sea). ඉන්දියන්, පැසිෆික් සහ අත්ලාන්තික් යනු මහා සාගර (Oceans) වේ.",
+                expEn: "Mediterranean is a sea, whereas Indian, Pacific, and Atlantic are major oceans."
+            },
+            {
+                id: 44,
+                category: "Logic",
+                options: [
+                    { si: "11", en: "Eleven" },
+                    { si: "13", en: "Thirteen" },
+                    { si: "15", en: "Fifteen" },
+                    { si: "17", en: "Seventeen" }
+                ],
+                answer: 2,
+                expSi: "15 යනු සංයුත සංඛ්‍යාවකි (3 සහ 5 න් බෙදේ). 11, 13 සහ 17 යනු ප්‍රථමක සංඛ්‍යා (Prime numbers) වේ.",
+                expEn: "15 is a composite number (divisible by 3 and 5), whereas 11, 13, and 17 are prime numbers."
+            },
+            {
+                id: 45,
+                category: "Logic",
+                options: [
+                    { si: "8", en: "Eight" },
+                    { si: "27", en: "Twenty-seven" },
+                    { si: "64", en: "Sixty-four" },
+                    { si: "81", en: "Eighty-one" }
+                ],
+                answer: 3,
+                expSi: "81 යනු වර්ග සංඛ්‍යාවකි (9² = 81). 8 (2³), 27 (3³) සහ 64 (4³) යනු පූර්ණ ඝන සංඛ්‍යා (Perfect cubes) වේ.",
+                expEn: "81 is a square number (9²), whereas 8 (2³), 27 (3³), and 64 (4³) are perfect cubes."
+            },
+            {
+                id: 46,
+                category: "Logic",
+                options: [
+                    { si: "නැගෙනහිර", en: "East" },
+                    { si: "බටහිර", en: "West" },
+                    { si: "උතුර", en: "North" },
+                    { si: "අහස", en: "Sky" }
+                ],
+                answer: 3,
+                expSi: "අහස (Sky) දිශාවක් නොවේ. නැගෙනහිර, බටහිර සහ උතුර ප්‍රධාන දිශා (Cardinal directions) වේ.",
+                expEn: "Sky is not a direction, whereas East, West, and North are cardinal compass directions."
+            },
+            {
+                id: 47,
+                category: "Science",
+                options: [
+                    { si: "දොඩම්", en: "Orange" },
+                    { si: "ලෙමන්", en: "Lemon" },
+                    { si: "දෙහි", en: "Lime" },
+                    { si: "කෙසෙල්", en: "Banana" }
+                ],
+                answer: 3,
+                expSi: "කෙසෙල් (Banana) පැඟිරි කුලයට අයත් පළතුරක් නොවේ. දොඩම්, ලෙමන් සහ දෙහි පැඟිරි කුලයේ (Citrus) පළතුරු වේ.",
+                expEn: "Banana is not a citrus fruit, whereas Orange, Lemon, and Lime belong to the citrus family."
+            },
+            {
+                id: 48,
+                category: "General Knowledge",
+                options: [
+                    { si: "ඉංග්‍රීසි", en: "English" },
+                    { si: "ප්‍රංශ", en: "French" },
+                    { si: "ස්පාඤ්ඤ", en: "Spanish" },
+                    { si: "බ්‍රසීල", en: "Brazilian" }
+                ],
+                answer: 3,
+                expSi: "බ්‍රසීල (Brazilian) යනු ජාතිකත්වයකි; එනමින් භාෂාවක් නොමැත (බ්‍රසීලයේ භාෂාව පෘතුගීසි වේ). අනෙක් තුන ජාත්‍යන්තර භාෂා වේ.",
+                expEn: "Brazilian refers to a nationality rather than a language (Brazil speaks Portuguese), whereas English, French, and Spanish are languages."
+            },
+            {
+                id: 49,
+                category: "General Knowledge",
+                options: [
+                    { si: "වෙස් මුහුණ", en: "Mask" },
+                    { si: "අත්වැසුම්", en: "Gloves" },
+                    { si: "වෙද නලාව", en: "Stethoscope" },
+                    { si: "සැත්කම් පිහිය", en: "Scalpel" }
+                ],
+                answer: 0,
+                expSi: "වෙස් මුහුණ (Mask) සාමාන්‍යයෙන් කලාවට හෝ නාට්‍යයට සම්බන්ධ වේ. අත්වැසුම්, වෙද නලාව සහ සැත්කම් පිහිය ශල්‍යාගාරයක භාවිතා වන උපකරණ වේ.",
+                expEn: "Mask (theatrical/costume mask) is associated with performing arts, whereas Gloves, Stethoscope, and Scalpel are medical/surgical items."
+            },
+            {
+                id: 50,
+                category: "Law & Constitution",
+                options: [
+                    { si: "පැමිණිලිකරු", en: "Plaintiff" },
+                    { si: "විත්තිකරු", en: "Defendant" },
+                    { si: "සාක්ෂිකරු", en: "Witness" },
+                    { si: "අපරාධකරු", en: "Criminal" }
+                ],
+                answer: 3,
+                expSi: "අපරාධකරු (Criminal) යනු අධිකරණයකින් වරදකරු බවට ඔප්පු වී දඬුවම් ලබන අයෙකි. පැමිණිලිකරු, විත්තිකරු සහ සාක්ෂිකරු සිවිල් නඩු විභාගයක නීත්‍යානුකූල පාර්ශ්වකරුවන් වේ.",
+                expEn: "Criminal is a person convicted of a crime, whereas Plaintiff, Defendant, and Witness are standard procedural roles in a civil lawsuit."
+            }
+        ];
+
+        // Quiz Application State
+        let state = {
+            mode: 'practice', // 'practice' | 'exam'
+            questions: [],
+            currentIndex: 0,
+            userAnswers: {}, // { questionIndex: selectedOptionIndex }
+            timerSeconds: 45 * 60,
+            timerInterval: null,
+            isSubmitted: false
+        };
+
+        const ROMAN_NUMERALS = ['i)', 'ii)', 'iii)', 'iv)'];
+
+        // Select Quiz Mode on Setup Screen
+        function selectMode(mode) {
+            state.mode = mode;
+            const practiceCard = document.getElementById('mode-practice');
+            const examCard = document.getElementById('mode-exam');
+
+            if (mode === 'practice') {
+                practiceCard.className = 'mode-card text-left p-4 rounded-xl border-2 border-navy-700 bg-navy-50/60 transition cursor-pointer relative';
+                practiceCard.querySelector('.check-icon').className = 'fa-solid fa-circle-check text-navy-700 check-icon';
+                examCard.className = 'mode-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition cursor-pointer relative';
+                examCard.querySelector('.check-icon').className = 'fa-regular fa-circle text-slate-300 check-icon';
+            } else {
+                examCard.className = 'mode-card text-left p-4 rounded-xl border-2 border-rose-600 bg-rose-50/40 transition cursor-pointer relative';
+                examCard.querySelector('.check-icon').className = 'fa-solid fa-circle-check text-rose-600 check-icon';
+                practiceCard.className = 'mode-card text-left p-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white transition cursor-pointer relative';
+                practiceCard.querySelector('.check-icon').className = 'fa-regular fa-circle text-slate-300 check-icon';
+            }
+        }
+
+        // Start the Quiz
+        function startQuiz() {
+            const category = document.getElementById('category-select').value;
+            const shouldShuffle = document.getElementById('shuffle-toggle').checked;
+
+            // Filter questions
+            let filtered = category === 'ALL'
+                ? [...QUESTION_BANK]
+                : QUESTION_BANK.filter(q => q.category === category);
+
+            // Shuffle if requested
+            if (shouldShuffle) {
+                for (let i = filtered.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+                }
+            }
+
+            state.questions = filtered;
+            state.currentIndex = 0;
+            state.userAnswers = {};
+            state.isSubmitted = false;
+
+            // Clear existing timer if any
+            if (state.timerInterval) clearInterval(state.timerInterval);
+
+            // Configure Header Badges based on mode
+            document.getElementById('btn-home').classList.remove('hidden');
+            document.getElementById('btn-home').classList.add('flex');
+
+            if (state.mode === 'exam') {
+                // Proportional time: 54 seconds per question (45 mins for 50 questions)
+                state.timerSeconds = Math.max(60, filtered.length * 54);
+                document.getElementById('timer-badge').classList.remove('hidden');
+                document.getElementById('timer-badge').classList.add('flex');
+                document.getElementById('live-score-badge').classList.add('hidden');
+                document.getElementById('live-score-badge').classList.remove('sm:flex');
+
+                document.querySelectorAll('.practice-legend').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('.exam-legend').forEach(el => el.classList.remove('hidden'));
+
+                startTimer();
+            } else {
+                document.getElementById('timer-badge').classList.add('hidden');
+                document.getElementById('timer-badge').classList.remove('flex');
+                document.getElementById('live-score-badge').classList.remove('hidden');
+                document.getElementById('live-score-badge').classList.add('sm:flex');
+
+                document.querySelectorAll('.practice-legend').forEach(el => el.classList.remove('hidden'));
+                document.querySelectorAll('.exam-legend').forEach(el => el.classList.add('hidden'));
+            }
+
+            // Switch screens
+            document.getElementById('screen-setup').classList.add('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            updateHeaderStats();
+            buildQuestionGrid();
+            renderQuestion();
+        }
+
+        // Timer logic for Exam Mode
+        function startTimer() {
+            updateTimerDisplay();
+            state.timerInterval = setInterval(() => {
+                state.timerSeconds--;
+                updateTimerDisplay();
+                if (state.timerSeconds <= 0) {
+                    clearInterval(state.timerInterval);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(state.timerSeconds / 60);
+            const secs = state.timerSeconds % 60;
+            document.getElementById('timer-display').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // Build Jump-to-Question Grid
+        function buildQuestionGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            state.questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `nav-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    state.currentIndex = idx;
+                    renderQuestion();
+                };
+                grid.appendChild(btn);
+            });
+            updateQuestionGridStyles();
+        }
+
+        function updateQuestionGridStyles() {
+            const total = state.questions.length;
+            const answeredCount = Object.keys(state.userAnswers).length;
+            document.getElementById('nav-answered-count').textContent = `${answeredCount}/${total}`;
+
+            state.questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const isCurrent = idx === state.currentIndex;
+                const userAns = state.userAnswers[idx];
+                const hasAnswered = userAns !== undefined;
+
+                let baseClass = 'h-9 rounded-lg text-xs font-bold font-inter transition flex items-center justify-center cursor-pointer ';
+
+                if (isCurrent) {
+                    baseClass += 'bg-navy-800 text-white ring-2 ring-navy-400 ring-offset-1';
+                } else if (hasAnswered) {
+                    if (state.mode === 'practice') {
+                        const isCorrect = userAns === q.answer;
+                        baseClass += isCorrect
+                            ? 'bg-emerald-500 text-white hover:bg-emerald-600'
+                            : 'bg-rose-500 text-white hover:bg-rose-600';
+                    } else {
+                        baseClass += 'bg-amber-400 text-slate-900 hover:bg-amber-500';
+                    }
+                } else {
+                    baseClass += 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200';
+                }
+
+                btn.className = baseClass;
+            });
+        }
+
+        // Render Current Question
+        function renderQuestion() {
+            const idx = state.currentIndex;
+            const total = state.questions.length;
+            const q = state.questions[idx];
+            const userAns = state.userAnswers[idx];
+            const hasAnswered = userAns !== undefined;
+
+            // Update Progress & Header
+            const answeredCount = Object.keys(state.userAnswers).length;
+            const pct = Math.round((answeredCount / total) * 100);
+            document.getElementById('q-counter').textContent = `ප්‍රශ්නය ${idx + 1} / ${total}`;
+            document.getElementById('q-category-badge').textContent = q.category;
+            document.getElementById('q-progress-text').textContent = `${pct}% Answered`;
+            document.getElementById('progress-bar-fill').style.width = `${Math.max(2, pct)}%`;
+
+            // Question Prompt
+            document.getElementById('question-title').textContent = `${idx + 1}. නොගැලපෙන පදය කුමක්ද? (Select the odd one out)`;
+
+            // Render Options
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, optIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                let btnStyle = 'w-full text-left p-4 rounded-xl border-2 transition flex items-center justify-between gap-3 cursor-pointer ';
+                let badgeStyle = 'w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold font-inter shrink-0 ';
+                let statusIcon = '';
+
+                if (state.mode === 'practice' && hasAnswered) {
+                    // Lock selection in practice mode after answering
+                    btn.disabled = true;
+                    btnStyle += 'cursor-default ';
+
+                    if (optIdx === q.answer) {
+                        btnStyle += 'border-emerald-500 bg-emerald-50 text-emerald-950';
+                        badgeStyle += 'bg-emerald-600 text-white';
+                        statusIcon = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>';
+                    } else if (optIdx === userAns && userAns !== q.answer) {
+                        btnStyle += 'border-rose-500 bg-rose-50 text-rose-950';
+                        badgeStyle += 'bg-rose-600 text-white';
+                        statusIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>';
+                    } else {
+                        btnStyle += 'border-slate-200 bg-slate-50/60 text-slate-400';
+                        badgeStyle += 'bg-slate-200 text-slate-500';
+                    }
+                } else {
+                    // Interactive state (unanswered in Practice, or any state in Exam mode)
+                    if (userAns === optIdx) {
+                        btnStyle += 'border-navy-700 bg-navy-50 text-navy-950 shadow-xs';
+                        badgeStyle += 'bg-navy-800 text-white';
+                        statusIcon = '<i class="fa-solid fa-circle-dot text-navy-700 text-lg"></i>';
+                    } else {
+                        btnStyle += 'border-slate-200 hover:border-navy-400 hover:bg-slate-50 bg-white text-slate-800';
+                        badgeStyle += 'bg-slate-100 text-slate-700';
+                    }
+                    btn.onclick = () => selectOption(optIdx);
+                }
+
+                btn.className = btnStyle;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <span class="${badgeStyle}">${ROMAN_NUMERALS[optIdx]}</span>
+                        <div>
+                            <span class="block text-base sm:text-[17px] font-bold leading-snug">${opt.si}</span>
+                            <span class="block text-xs sm:text-sm font-medium font-inter opacity-80">${opt.en}</span>
+                        </div>
+                    </div>
+                    <div class="shrink-0">${statusIcon}</div>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Explanation Box (Practice Mode Only)
+            const expBox = document.getElementById('explanation-box');
+            if (state.mode === 'practice' && hasAnswered) {
+                const isCorrect = userAns === q.answer;
+                expBox.classList.remove('hidden', 'bg-emerald-50/80', 'border-emerald-200', 'bg-rose-50/80', 'border-rose-200');
+                const expIcon = document.getElementById('explanation-icon');
+                const expHeading = document.getElementById('explanation-heading');
+
+                if (isCorrect) {
+                    expBox.classList.add('bg-emerald-50/80', 'border-emerald-200');
+                    expIcon.className = 'w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-white bg-emerald-600';
+                    expIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    expHeading.className = 'font-bold text-base text-emerald-900';
+                    expHeading.textContent = 'නිවැරදි පිළිතුරයි! (Correct Answer!)';
+                } else {
+                    expBox.classList.add('bg-rose-50/80', 'border-rose-200');
+                    expIcon.className = 'w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-white bg-rose-600';
+                    expIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    expHeading.className = 'font-bold text-base text-rose-900';
+                    const correctOpt = q.options[q.answer];
+                    expHeading.textContent = `වැරදියි! නිවැරදි පිළිතුර: ${ROMAN_NUMERALS[q.answer]} ${correctOpt.si} (${correctOpt.en})`;
+                }
+
+                document.getElementById('explanation-si').textContent = q.expSi;
+                document.getElementById('explanation-en').textContent = q.expEn;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Navigation Button States
+            document.getElementById('btn-prev').disabled = idx === 0;
+            const nextBtn = document.getElementById('btn-next');
+            if (idx === total - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+
+            updateQuestionGridStyles();
+        }
+
+        // Handle Option Selection
+        function selectOption(optIdx) {
+            if (state.mode === 'practice' && state.userAnswers[state.currentIndex] !== undefined) {
+                return;
+            }
+            state.userAnswers[state.currentIndex] = optIdx;
+            updateHeaderStats();
+            renderQuestion();
+        }
+
+        // Update Live Header Score
+        function updateHeaderStats() {
+            let correct = 0;
+            let wrong = 0;
+            Object.entries(state.userAnswers).forEach(([qIdx, ansIdx]) => {
+                if (state.questions[qIdx].answer === ansIdx) correct++;
+                else wrong++;
+            });
+            document.getElementById('header-correct').textContent = correct;
+            document.getElementById('header-wrong').textContent = wrong;
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < state.questions.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        // Toggle Question Grid on Mobile Devices
+        function toggleMobileNav() {
+            const sidebar = document.getElementById('nav-sidebar');
+            sidebar.classList.toggle('hidden');
+            if (!sidebar.classList.contains('hidden')) {
+                sidebar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Custom Modal Helpers (No native alert/confirm)
+        function showModal({ title, message, confirmText, isDanger, onConfirm }) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            confirmBtn.textContent = confirmText || 'තහවුරු කරන්න (Confirm)';
+            confirmBtn.className = isDanger
+                ? 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm cursor-pointer'
+                : 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm cursor-pointer';
+
+            confirmBtn.onclick = () => {
+                closeModal();
+                if (onConfirm) onConfirm();
+            };
+
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function confirmSubmitQuiz() {
+            const total = state.questions.length;
+            const answered = Object.keys(state.userAnswers).length;
+            const unanswered = total - answered;
+
+            const msg = unanswered > 0
+                ? `ඔබ තවමත් ප්‍රශ්න ${unanswered} කට පිළිතුරු සපයා නොමැත. ප්‍රශ්නාවලිය අවසන් කර ප්‍රතිඵල බැලීමට අවශ්‍යද? (You have ${unanswered} unanswered questions. Submit anyway?)`
+                : `ඔබ සියලුම ප්‍රශ්න ${total} ට පිළිතුරු සපයා ඇත. ප්‍රතිඵල පරීක්ෂා කිරීමට අවශ්‍යද? (Submit quiz and view results?)`;
+
+            showModal({
+                title: 'ප්‍රශ්නාවලිය අවසන් කරන්නද? (Finish Quiz?)',
+                message: msg,
+                confirmText: 'ඔව්, ප්‍රතිඵල පෙන්වන්න (Submit)',
+                isDanger: false,
+                onConfirm: submitQuiz
+            });
+        }
+
+        function confirmReturnHome() {
+            if (state.isSubmitted) {
+                returnHome();
+                return;
+            }
+            showModal({
+                title: 'මුල් පිටුවට යන්නද? (Return to Setup?)',
+                message: 'දැනට ලබා දී ඇති පිළිතුරු මැකී යනු ඇත. ඔබට මුල් පිටුවට යාමට අවශ්‍යද? (Your current progress will be lost.)',
+                confirmText: 'ඔව්, ඉවත් වන්න (Leave)',
+                isDanger: true,
+                onConfirm: returnHome
+            });
+        }
+
+        function returnHome() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-setup').classList.remove('hidden');
+            document.getElementById('timer-badge').classList.add('hidden');
+            document.getElementById('live-score-badge').classList.add('hidden');
+            document.getElementById('live-score-badge').classList.remove('sm:flex');
+            document.getElementById('btn-home').classList.add('hidden');
+        }
+
+        function restartSameQuiz() {
+            startQuiz();
+        }
+
+        // Submit & Render Final Scoreboard
+        function submitQuiz() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.isSubmitted = true;
+
+            document.getElementById('timer-badge').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+
+            const total = state.questions.length;
+            let correct = 0;
+            let wrongOrSkipped = 0;
+            const catStats = {};
+
+            state.questions.forEach((q, idx) => {
+                if (!catStats[q.category]) {
+                    catStats[q.category] = { total: 0, correct: 0 };
+                }
+                catStats[q.category].total++;
+
+                const userAns = state.userAnswers[idx];
+                if (userAns !== undefined && userAns === q.answer) {
+                    correct++;
+                    catStats[q.category].correct++;
+                } else {
+                    wrongOrSkipped++;
+                }
+            });
+
+            const pct = Math.round((correct / total) * 100);
+
+            document.getElementById('stat-score').textContent = `${correct} / ${total}`;
+            document.getElementById('stat-percent').textContent = `${pct}%`;
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrongOrSkipped;
+
+            // Grade feedback message
+            const gradeMsg = document.getElementById('result-grade-msg');
+            if (pct >= 80) {
+                gradeMsg.textContent = 'විශිෂ්ටයි! නීති ප්‍රවේශ විභාගය සඳහා ඔබ ඉතා හොඳින් සූදානම්. (Excellent Performance!)';
+            } else if (pct >= 60) {
+                gradeMsg.textContent = 'හොඳ ප්‍රතිඵලයකි! වැරදුණු ගැටලු නැවත අධ්‍යයනය කර තවත් දියුණු වන්න. (Good Job!)';
+            } else {
+                gradeMsg.textContent = 'තවදුරටත් පුහුණු වන්න! පහත පැහැදිලි කිරීම් හොඳින් කියවා නැවත උත්සාහ කරන්න. (Keep Practicing!)';
+            }
+
+            // Render Category Breakdown
+            const breakdownContainer = document.getElementById('category-breakdown');
+            breakdownContainer.innerHTML = '';
+            Object.entries(catStats).forEach(([catName, data]) => {
+                const catPct = Math.round((data.correct / data.total) * 100);
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50/70';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-1.5">
+                        <span>${catName}</span>
+                        <span class="font-inter text-navy-800">${data.correct}/${data.total} (${catPct}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div class="bg-navy-700 h-full rounded-full" style="width: ${catPct}%"></div>
+                    </div>
+                `;
+                breakdownContainer.appendChild(card);
+            });
+
+            filterReview('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Detailed Review Cards ('all' or 'wrong')
+        function filterReview(filterType) {
+            const btnAll = document.getElementById('rev-btn-all');
+            const btnWrong = document.getElementById('rev-btn-wrong');
+
+            if (filterType === 'all') {
+                btnAll.className = 'px-4 py-2.5 rounded-xl bg-navy-800 text-white font-semibold text-sm transition cursor-pointer';
+                btnWrong.className = 'px-4 py-2.5 rounded-xl bg-rose-100 text-rose-800 hover:bg-rose-200 font-semibold text-sm transition cursor-pointer';
+            } else {
+                btnWrong.className = 'px-4 py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-sm transition cursor-pointer';
+                btnAll.className = 'px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 hover:bg-slate-300 font-semibold text-sm transition cursor-pointer';
+            }
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+            let shownCount = 0;
+
+            state.questions.forEach((q, idx) => {
+                const userAns = state.userAnswers[idx];
+                const isCorrect = userAns !== undefined && userAns === q.answer;
+                const isSkipped = userAns === undefined;
+
+                if (filterType === 'wrong' && isCorrect) return;
+                shownCount++;
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-5 shadow-sm border-l-4 ${
+                    isCorrect ? 'border-l-emerald-500 border-slate-200' : 'border-l-rose-500 border-slate-200'
+                } border`;
+
+                const statusBadge = isCorrect
+                    ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-check mr-1"></i>නිවැරදියි (Correct)</span>'
+                    : isSkipped
+                        ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"><i class="fa-solid fa-minus mr-1"></i>පිළිතුරු සපයා නැත (Skipped)</span>'
+                        : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800"><i class="fa-solid fa-xmark mr-1"></i>වැරදියි (Incorrect)</span>';
+
+                const optionsHtml = q.options.map((opt, oIdx) => {
+                    let chipClass = 'p-2.5 rounded-lg border text-xs sm:text-sm flex items-center justify-between ';
+                    let tag = '';
+                    if (oIdx === q.answer) {
+                        chipClass += 'bg-emerald-50 border-emerald-400 text-emerald-950 font-bold';
+                        tag = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                    } else if (oIdx === userAns && !isCorrect) {
+                        chipClass += 'bg-rose-50 border-rose-400 text-rose-950 font-semibold';
+                        tag = '<i class="fa-solid fa-circle-xmark text-rose-600"></i>';
+                    } else {
+                        chipClass += 'bg-slate-50 border-slate-200 text-slate-600';
+                    }
+                    return `
+                        <div class="${chipClass}">
+                            <span><strong>${ROMAN_NUMERALS[oIdx]}</strong> ${opt.si} <span class="font-inter text-xs opacity-80">(${opt.en})</span></span>
+                            ${tag}
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-base text-navy-900">ප්‍රශ්නය ${idx + 1}.</span>
+                            <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">${q.category}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+                        ${optionsHtml}
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 text-xs sm:text-sm space-y-1">
+                        <p class="text-slate-800"><strong class="text-navy-800">පැහැදිලි කිරීම:</strong> ${q.expSi}</p>
+                        <p class="text-slate-600 font-inter"><strong>Explanation:</strong> ${q.expEn}</p>
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+
+            if (shownCount === 0) {
+                reviewList.innerHTML = `
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center text-emerald-900">
+                        <i class="fa-solid fa-face-smile-beam text-3xl text-emerald-600 mb-2"></i>
+                        <p class="font-bold text-base">සුභ පැතුම්! ඔබට කිසිදු ප්‍රශ්නයක් වැරදී නොමැත. (No wrong answers!)</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('review-count-label').textContent = `පෙන්වන ගැටලු ගණන: ${shownCount}`;
+        }
+    </script>
+</body>
+</html>
